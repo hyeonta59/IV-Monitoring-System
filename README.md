@@ -2,11 +2,9 @@
 
 ## 📌 Overview
 
-<img width="738" height="312" alt="image" src="[https://github.com/user-attachments/assets/788ca450-2ce8-4182-94e8-8a8d19a78e92](https://github.com/user-attachments/assets/788ca450-2ce8-4182-94e8-8a8d19a78e92)" />
+<img width="738" alt="IV Monitoring System" src="https://github.com/user-attachments/assets/788ca450-2ce8-4182-94e8-8a8d19a78e92" />
 
 수액 무게 측정 센서를 활용하여 환자의 수액 잔여량과 예상 교체 시점을 확인할 수 있는 실시간 수액 모니터링 시스템입니다. 무게 센서로 측정한 데이터를 기반으로 잔여 시간을 계산하고, LCD 디스플레이와 블루투스 통신을 통해 하드웨어 및 모바일 애플리케이션에서 수액 상태를 확인할 수 있도록 구현했습니다.
-
-또한 의료 현장의 사용 환경을 고려하여 간호사 인터뷰를 통해 요구사항을 파악하고, 수액 폴대에 장착할 수 있는 전용 외형을 설계했습니다.
 
 - **개발 기간:** 2024.03 – 2024.06
 - **플랫폼:** Arduino, Android
@@ -48,9 +46,7 @@
 5. HC-06 블루투스 통신으로 측정 데이터 전송
 6. 모바일 애플리케이션에서 수액 상태 및 잔여 시간 확인
 
-<img width="1642" height="965" alt="image" src="[https://github.com/user-attachments/assets/0f155760-21cb-459a-8418-e46f7177de8b](https://github.com/user-attachments/assets/0f155760-21cb-459a-8418-e46f7177de8b)" />
-
-![System Flowchart](images/flowchart.png)
+<img width="1642" alt="System Flowchart" src="https://github.com/user-attachments/assets/0f155760-21cb-459a-8418-e46f7177de8b" />
 
 ### 2. Weight Measurement & Remaining Time Calculation
 
@@ -62,7 +58,7 @@ HX711을 통해 수액의 현재 무게를 측정하고, 일정 시간 간격으
 
 아두이노에서 무게 센서 데이터를 수집하고, 측정값을 바탕으로 수액 잔여 시간을 계산합니다. 계산된 데이터는 LCD에 출력하고 HC-06 블루투스 통신을 통해 모바일 애플리케이션으로 전달합니다.
 
-![System Architecture](images/system_architecture.png)
+<img width="1366" alt="System Configuration" src="https://github.com/user-attachments/assets/969fd463-290d-4a2a-bd32-c0c8d7f9e272" />
 
 - **Sensor & Control:** `Arduino Uno R3` 및 `HX711` 무게 센서 기반 수액 무게 측정·잔여 시간 계산
 - **Display & Communication:** `I2C LCD 16×2` 잔여 시간 출력 및 `HC-06` 블루투스(`SoftwareSerial`, Baud Rate `9600`) 데이터 송신
@@ -96,15 +92,13 @@ MIT App Inventor를 활용하여 블루투스로 수신한 수액 무게와 예�
 | 1g – 175g | 수액 잔량이 적은 상태 |
 | 1g 이하 | 수액이 거의 소진된 상태 |
 
-![Application UI](images/app_ui.png)
+<img width="2543" alt="Mobile Application UI" src="https://github.com/user-attachments/assets/919a7940-60f7-4e45-9ddf-b162177083bc" />
 
 ### 2. Hardware & 3D Enclosure
 
 I2C 방식 16×2 LCD로 시·분·초 카운트다운을 표시하고, 실제 동작하는 아두이노 하드웨어 구성과 Rhino 8로 모델링한 수액 폴대 장착형 바구니 외형 도안을 결합해 설계했습니다.
 
-![Arduino Hardware](images/arduino_hardware.png)
-
-![3D Model](images/iv_holder.png)
+<img width="2638" alt="Hardware and 3D Enclosure" src="https://github.com/user-attachments/assets/d003ad00-1388-418e-8ef1-fc77687b512a" />
 
 ---
 
@@ -120,15 +114,10 @@ I2C 방식 16×2 LCD로 시·분·초 카운트다운을 표시하고, 실제 �
 
 ## 📂 Structure
 
-~~~text
+```text
 IV-Monitoring-System/
-├── images/
-│   ├── system_architecture.png
-│   ├── flowchart.png
-│   ├── arduino_hardware.png
-│   ├── app_ui.png
-│   └── iv_holder.png
+├── README.md
 ├── arduino_code.ino
 ├── app_ui.aia
-├── iv_basket.3dm
-└── README.md
+└── 3d_model.3dm
+```
